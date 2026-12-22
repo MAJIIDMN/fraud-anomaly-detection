@@ -3,7 +3,7 @@ unexport PYTHONPATH
 # --no-sync: keep what `make setup` installed.
 RUN := uv run --no-sync
 
-.PHONY: setup hooks test lint format data eda train eval synth-eval clean
+.PHONY: setup hooks test lint format data eda train eval results synth-eval clean
 
 setup:            ## project + tabkit (parquet, plots) + dev tools
 	uv sync
@@ -38,6 +38,11 @@ train: data       ## fit CONFIG on ULB and write runs/<name>/vN/
 
 eval: data        ## every ULB config on the same temporal holdout -> runs/eval/report.md
 	$(RUN) tabkit eval $(addprefix -c ,$(EVAL_CONFIGS)) --out-dir runs/eval
+
+MAIN ?= ulb-hgb
+
+results:          ## README tables from runs/eval -> runs/results.md, docs/images/reliability.png
+	$(RUN) python scripts/results.py --main $(MAIN)
 
 synth-eval:       ## HGB without vs with per-card velocity features on tabkit's synthetic transactions
 	$(RUN) tabkit eval -c configs/synth-hgb.yaml --out-dir runs/synth

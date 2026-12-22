@@ -1,0 +1,12 @@
+extends: ulb-logreg.yaml
+name: ulb-hgb-smote
+description: >-
+  ulb-hgb with SMOTE inside the model pipeline: synthetic frauds up to 1 per 10 legitimate rows,
+  created from the training slice only.
+imbalance: {impl: none}
+model:
+  impl: smote
+  base: hgb
+  base_params: {max_iter: 200, learning_rate: 0.05, min_samples_leaf: 40}
+  sampling_strategy: 0.1
+explain: {impl: none}

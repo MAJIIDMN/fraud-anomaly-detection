@@ -1,0 +1,6 @@
+extends: ulb-logreg.yaml
+name: ulb-hgb-undersample
+description: ulb-hgb trained on every fraud plus 10 random legitimate transactions per fraud (training slice only).
+imbalance: {impl: undersample, ratio: 10, seed: 0}
+model: {impl: hgb, max_iter: 200, learning_rate: 0.05, min_samples_leaf: 40}
+explain: {impl: none}

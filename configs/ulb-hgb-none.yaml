@@ -1,0 +1,6 @@
+extends: ulb-logreg.yaml
+name: ulb-hgb-none
+description: ulb-hgb without any imbalance handling, the reference for the three techniques.
+imbalance: {impl: none}
+model: {impl: hgb, max_iter: 200, learning_rate: 0.05, min_samples_leaf: 40}
+explain: {impl: none}

@@ -41,7 +41,11 @@ def summarize(
         },
         "split": {
             name: {"rows": len(part), "frauds": int(part[target].sum())}
-            for name, part in [("train", train), ("calibration", split.calibration), ("test", split.test)]
+            for name, part in [
+                ("train", train),
+                ("calibration", split.calibration),
+                ("test", split.test),
+            ]
         },
         "train_mean_fraud_amount": float(train.loc[train[target] == 1, amount].mean()),
     }
@@ -75,6 +79,14 @@ def render(s: dict[str, Any]) -> str:
         lines.append(
             f"| {k} | {a['count']:.0f} | {a['mean']:.2f} | {a['50%']:.2f} | {a['95%']:.2f} | {a['max']:.2f} |"
         )
-    lines += ["", f"## Fraud per {s['period']}", "", "| start | rows | frauds | rate |", "|---|---|---|---|"]
-    lines += [f"| {p['start']} | {p['rows']} | {p['frauds']} | {p['rate']:.3%} |" for p in s["per_period"]]
+    lines += [
+        "",
+        f"## Fraud per {s['period']}",
+        "",
+        "| start | rows | frauds | rate |",
+        "|---|---|---|---|",
+    ]
+    lines += [
+        f"| {p['start']} | {p['rows']} | {p['frauds']} | {p['rate']:.3%} |" for p in s["per_period"]
+    ]
     return "\n".join(lines) + "\n"

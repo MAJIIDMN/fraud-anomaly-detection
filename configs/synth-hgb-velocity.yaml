@@ -1,0 +1,7 @@
+extends: synth-hgb.yaml
+name: synth-hgb-velocity
+description: >-
+  synth-hgb plus tabkit's per-card velocity features: counts and sums of the card's amounts over
+  the previous hour, day and week, the card's past mean amount, the ratio to it, seconds since
+  the card's last transaction, hour and weekday. Left-closed windows only.
+features: {impl: window, value: amount, windows: [1h, 24h, 7D]}

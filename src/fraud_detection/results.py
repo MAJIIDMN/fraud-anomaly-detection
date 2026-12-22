@@ -96,11 +96,13 @@ def stability_table(runs: list[Run]) -> str:
     return _table(["period start", "rows", "frauds", *(r["name"] for r in runs)], rows)
 
 
-def render(runs: list[Run], main: str) -> str:
+def render(
+    runs: list[Run], main: str, title: str = "Results on the ULB temporal test slice"
+) -> str:
     chosen = next(r for r in runs if r["name"] == main)
     return "\n".join(
         [
-            "# Results on the ULB temporal test slice",
+            f"# {title}",
             "",
             "## Models",
             "",

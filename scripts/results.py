@@ -17,12 +17,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--summary", type=Path, default=Path("runs/eval/summary.json"))
     parser.add_argument("--main", default="ulb-hgb", help="Run for the threshold table and figure.")
+    parser.add_argument("--title", default="Results on the ULB temporal test slice")
     parser.add_argument("--out", type=Path, default=Path("runs/results.md"))
     parser.add_argument("--images", type=Path, default=Path("docs/images"))
     args = parser.parse_args()
 
     runs = json.loads(args.summary.read_text())
-    text = render(runs, args.main)
+    text = render(runs, args.main, args.title)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(text)
 

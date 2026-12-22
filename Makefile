@@ -45,7 +45,8 @@ results:          ## README tables from runs/eval -> runs/results.md, docs/image
 	$(RUN) python scripts/results.py --main $(MAIN)
 
 synth-eval:       ## HGB without vs with per-card velocity features on tabkit's synthetic transactions
-	$(RUN) tabkit eval -c configs/synth-hgb.yaml --out-dir runs/synth
+	$(RUN) tabkit eval -c configs/synth-hgb.yaml -c configs/synth-hgb-velocity.yaml --out-dir runs/synth
+	$(RUN) python scripts/results.py --summary runs/synth/summary.json --main synth-hgb-velocity --out runs/synth/results.md --images runs/synth/images --title "Results on tabkit's synthetic card transactions"
 
 clean:            ## remove run outputs (keeps downloaded data)
 	rm -rf runs

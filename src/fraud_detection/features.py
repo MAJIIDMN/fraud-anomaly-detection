@@ -30,14 +30,15 @@ class ContextWindow:
         if not schema.time:
             raise ValueError("context_window features need schema.time")
         time, value = schema.time, self.p.value
+        stem = value.lower()
         ordered = frame[[time, value]].sort_values(time, kind="stable")
         feats = pd.DataFrame(index=ordered.index)
         for w in self.p.windows:
             rolled = ordered.rolling(w, on=time, closed="left")[value]
             mean = rolled.mean().to_numpy()
             feats[f"tx_count_{w}"] = rolled.count().fillna(0).to_numpy()
-            feats[f"amount_mean_{w}"] = mean
-            feats[f"amount_vs_mean_{w}"] = ordered[value].to_numpy() / np.where(
+            feats[f"{stem}_mean_{w}"] = mean
+            feats[f"{stem}_vs_mean_{w}"] = ordered[value].to_numpy() / np.where(
                 mean > 0, mean, np.nan
             )
         if self.p.calendar:

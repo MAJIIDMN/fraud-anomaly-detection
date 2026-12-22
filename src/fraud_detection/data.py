@@ -45,8 +45,11 @@ class UlbCreditCard:
         if not self.p.path.exists():
             raise FileNotFoundError(f"{self.p.path} not found; run `make data` to download it")
         source = pq.ParquetFile(self.p.path)
-        # One column at a time keeps the float64 peak to a single column.
-        read = lambda col: source.read(columns=[col]).column(0).to_numpy()  # noqa: E731
+
+        def read(col: str) -> np.ndarray:
+            # One column at a time keeps the float64 peak to a single column.
+            return source.read(columns=[col]).column(0).to_numpy()
+
         features = {col: read(col).astype(np.float32) for col in FEATURE_COLUMNS}
         label = np.asarray(read("Class"), dtype=str).astype(np.int8)
         return to_frame(read("Time"), features, label, self.p.anchor)

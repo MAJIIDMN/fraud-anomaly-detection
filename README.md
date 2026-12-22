@@ -231,7 +231,7 @@ tests/unit, tests/integration
 ## Development
 
 ```bash
-make lint test    # ruff check + format check, then pytest (33 passed, 1 skipped without lightgbm; about 30 s)
+make lint test    # ruff check + format check, then pytest (34 passed, 1 skipped without lightgbm; about 30 s)
 make hooks        # install the pre-commit hooks
 ```
 

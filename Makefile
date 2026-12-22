@@ -31,7 +31,7 @@ eda: data          ## class balance, temporal split and fraud per 6h on ULB -> r
 	$(RUN) python scripts/eda.py
 
 CONFIG ?= configs/ulb-logreg.yaml
-EVAL_CONFIGS := configs/ulb-logreg.yaml
+EVAL_CONFIGS := configs/ulb-logreg.yaml configs/ulb-hgb.yaml configs/ulb-hgb-context.yaml
 
 train: data       ## fit CONFIG on ULB and write runs/<name>/vN/
 	$(RUN) tabkit train -c $(CONFIG)

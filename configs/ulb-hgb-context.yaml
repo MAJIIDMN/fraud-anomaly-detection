@@ -1,0 +1,8 @@
+extends: ulb-logreg.yaml
+name: ulb-hgb-context
+description: >-
+  ulb-hgb plus point-in-time context features: transaction counts and mean amount over the
+  previous 10 minutes and hour, the amount relative to that mean, and hour of day.
+features: {impl: context_window, windows: [10min, 1h]}
+model: {impl: hgb, max_iter: 200, learning_rate: 0.05, min_samples_leaf: 40}
+explain: {impl: permutation, n_repeats: 3}

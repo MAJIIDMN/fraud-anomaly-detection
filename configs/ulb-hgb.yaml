@@ -1,0 +1,7 @@
+extends: ulb-logreg.yaml
+name: ulb-hgb
+description: >-
+  As the baseline, with scikit-learn HistGradientBoosting (the GBDT available on this machine)
+  instead of logistic regression; class weights, Platt calibration, cost threshold.
+model: {impl: hgb, max_iter: 200, learning_rate: 0.05, min_samples_leaf: 40}
+explain: {impl: permutation, n_repeats: 3}

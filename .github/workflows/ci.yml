@@ -13,10 +13,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      # tabkit is a private repo; a read-only deploy key lets uv fetch it over ssh.
-      - uses: webfactory/ssh-agent@v0.9.0
-        with:
-          ssh-private-key: ${{ secrets.TABKIT_DEPLOY_KEY }}
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.14.0"

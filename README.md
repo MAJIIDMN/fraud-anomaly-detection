@@ -128,10 +128,10 @@ Stages in plain boxes come from tabkit; the others live in `src/fraud_detection/
 
 ## Quick start
 
-You need Python 3.11 or newer, [uv](https://docs.astral.sh/uv/), `make`, and SSH access to the private tabkit repository (uv installs it from `git@github.com:MAJIIDMN/tabkit.git`).
+You need Python 3.11 or newer, [uv](https://docs.astral.sh/uv/) and `make`. uv installs tabkit from its GitHub tag.
 
 ```bash
-git clone git@github.com:MAJIIDMN/fraud-anomaly-detection.git
+git clone https://github.com/MAJIIDMN/fraud-anomaly-detection.git
 cd fraud-anomaly-detection
 make setup        # uv sync: tabkit v0.1.2 with parquet and plots, imbalanced-learn, dev tools
 make smoke        # three configs on the offline ULB-shaped sample, about 10 s

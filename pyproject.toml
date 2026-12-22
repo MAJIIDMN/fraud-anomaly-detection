@@ -14,7 +14,7 @@ dependencies = [
 lightgbm = ["tabkit[lightgbm]"]
 
 [tool.uv.sources]
-tabkit = { git = "ssh://git@github.com/MAJIIDMN/tabkit.git", tag = "v0.1.2" }
+tabkit = { git = "https://github.com/MAJIIDMN/tabkit.git", tag = "v0.1.2" }
 
 [dependency-groups]
 dev = [

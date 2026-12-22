@@ -1,0 +1,9 @@
+extends: ulb-logreg.yaml
+name: ulb-autoencoder
+description: >-
+  Unsupervised. MLP autoencoder (29-16-4-16-29) trained without labels on 50,000 training rows;
+  the score is the reconstruction error. Platt calibration and the cost threshold use the
+  calibration slice's labels.
+imbalance: {impl: none}
+model: {impl: autoencoder, hidden: [16, 4, 16], max_iter: 30, max_rows: 50000}
+explain: {impl: none}

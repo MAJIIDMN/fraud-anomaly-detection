@@ -1,0 +1,8 @@
+extends: ulb-logreg.yaml
+name: ulb-iforest
+description: >-
+  Unsupervised. IsolationForest trained on the training slice without labels; Platt calibration
+  and the cost threshold use the calibration slice's labels.
+imbalance: {impl: none}
+model: {impl: isolation_forest, n_estimators: 200}
+explain: {impl: none}

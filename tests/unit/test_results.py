@@ -56,3 +56,16 @@ def test_calibration_table_shows_raw_and_calibrated_scores():
     assert "| ulb-hgb | 0.0064 | 0.0004 | 0.0700 | 0.0002 | 0.1700 | 0.0028 |" in calibration_table(
         [run()]
     )
+
+
+def test_shapley_figure_is_written_only_when_the_run_has_per_row_values(tmp_path):
+    from fraud_detection.results import write_shapley_figure
+
+    explained = run()
+    explained["explain"] = {
+        "rows": [{"row": 7, "score": 0.9, "base": -6.0, "all": {"V14": 2.5, "V4": 1.0, "V2": -0.3}}]
+    }
+
+    assert write_shapley_figure(explained, tmp_path / "a.png")
+    assert (tmp_path / "a.png").stat().st_size > 0
+    assert not write_shapley_figure(run(), tmp_path / "b.png")

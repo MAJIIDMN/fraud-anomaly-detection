@@ -116,3 +116,32 @@ def render(runs: list[Run], main: str) -> str:
             stability_table(runs),
         ]
     )
+
+
+def write_shapley_figure(run: Run, path) -> bool:
+    """Bar chart of the largest Shapley contributions for the highest-scored test transaction."""
+    rows = run.get("explain", {}).get("rows") or []
+    if not rows or "all" not in rows[0]:
+        return False
+    from tabkit.plots import AXIS, CALIBRATED, INK, RAW, _pyplot, _style
+
+    plt = _pyplot()
+    top = rows[0]
+    items = sorted(top["all"].items(), key=lambda kv: abs(kv[1]), reverse=True)[:10][::-1]
+    fig, ax = plt.subplots(figsize=(6, 4.2), dpi=150)
+    ax.barh(
+        [k for k, _ in items],
+        [v for _, v in items],
+        color=[CALIBRATED if v > 0 else RAW for _, v in items],
+    )
+    ax.axvline(0, color=AXIS, linewidth=1)
+    _style(ax, "contribution to the log-odds of fraud", "")
+    ax.set_title(
+        f"Why transaction {top['row']} was flagged (raw score {top['score']:.4f}, {run['name']})",
+        color=INK,
+        fontsize=10,
+    )
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+    return True

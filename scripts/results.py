@@ -10,7 +10,7 @@ from pathlib import Path
 
 from tabkit.plots import write_plots
 
-from fraud_detection.results import render
+from fraud_detection.results import render, write_shapley_figure
 
 
 def main() -> None:
@@ -31,6 +31,8 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         written = {p.name: p for p in write_plots(main_run, Path(tmp))}
         shutil.copy(written["reliability.png"], args.images / "reliability.png")
+    if write_shapley_figure(main_run, args.images / "shap_example.png"):
+        print(f"wrote {args.images / 'shap_example.png'}")
     print(text, end="")
     print(f"wrote {args.out} and {args.images / 'reliability.png'}")
 

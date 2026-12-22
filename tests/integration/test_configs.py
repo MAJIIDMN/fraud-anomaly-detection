@@ -5,19 +5,26 @@ from tabkit.config import load_config
 from tabkit.pipeline import run
 
 CONFIGS = sorted(Path("configs").glob("*.yaml"))
+PIPELINES = [p for p in CONFIGS if "candidates" not in p.read_text()]
+SAMPLE = {"impl": "ulb_sample", "n_rows": 4000, "fraud_rate": 0.03}
 
 
-@pytest.mark.parametrize("path", CONFIGS, ids=lambda p: p.stem)
-def test_every_config_loads_with_the_project_plugins(path):
+def small(path: Path):
+    """The config as committed, on a small offline dataset, without the slow extras."""
     config = load_config(path)
+    data = SAMPLE if config.dataset.impl == "ulb_creditcard" else {"n_rows": 3000}
+    overrides = {"dataset": data, "evaluation": {"bootstrap": 0}}
+    return load_config(path, overrides)
+
+
+@pytest.mark.parametrize("path", PIPELINES, ids=lambda p: p.stem)
+def test_every_pipeline_config_runs_end_to_end_on_a_small_dataset(path):
+    config = small(path)
     assert "fraud_detection.stages" in config.plugins
 
-
-def test_synthetic_config_runs_end_to_end():
-    config = load_config(
-        "configs/synth-hgb.yaml",
-        {"dataset": {"n_rows": 3000}, "evaluation": {"bootstrap": 0}, "explain": {"impl": "none"}},
-    )
     metrics = run(config).metrics
-    assert metrics["data"]["rows"] == 3000
-    assert 0 < metrics["test"]["scores"]["calibrated"]["pr_auc"] <= 1
+
+    test = metrics["test"]
+    assert 0 < test["scores"]["calibrated"]["pr_auc"] <= 1
+    assert test["decision"]["chosen"]["total_cost"] >= 0
+    assert test["per_period"]

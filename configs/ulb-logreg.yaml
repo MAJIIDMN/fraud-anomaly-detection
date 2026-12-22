@@ -1,0 +1,28 @@
+name: ulb-logreg
+description: >-
+  Baseline. ULB credit card transactions (OpenML 1597), oldest 60% train, next 15% calibrate,
+  newest 25% test. Class-weighted logistic regression on V1..V28 and Amount, Platt calibration,
+  cost-minimising threshold.
+seed: 0
+plugins: [fraud_detection.stages]
+dataset: {impl: ulb_creditcard}
+schema:
+  target: Class
+  time: timestamp
+  id: transaction_id
+  numeric: [V1, V2, V3, V4, V5, V6, V7, V8, V9, V10, V11, V12, V13, V14, V15, V16, V17, V18, V19, V20, V21, V22, V23, V24, V25, V26, V27, V28, Amount]
+features: {impl: none}
+split: {impl: temporal_holdout, calibration: 0.15, test: 0.25}
+imbalance: {impl: class_weight}
+model: {impl: logreg, C: 1.0}
+# The calibration slice holds 38 frauds; Platt's two parameters overfit less than isotonic steps.
+calibration: {impl: sigmoid}
+threshold: {impl: cost}
+explain: {impl: linear}
+metrics: [pr_auc, roc_auc, {impl: recall_at_fpr, fpr: 0.01}, brier, log_loss, ece]
+evaluation:
+  # fn: mean fraud amount on the training slice (make eda: 111.58); fp, tp: one analyst review.
+  costs: {fn: 112, fp: 5, tp: 5}
+  capacity: {n: 10, period: 1h}
+  stability_period: 6h
+output_dir: runs

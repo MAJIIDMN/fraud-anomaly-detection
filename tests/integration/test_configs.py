@@ -28,3 +28,13 @@ def test_every_pipeline_config_runs_end_to_end_on_a_small_dataset(path):
     assert 0 < test["scores"]["calibrated"]["pr_auc"] <= 1
     assert test["decision"]["chosen"]["total_cost"] >= 0
     assert test["per_period"]
+
+
+def test_ulb_bench_ranks_every_candidate_on_the_sample():
+    from tabkit.bench import load_bench, run_bench
+
+    spec = load_bench("configs/bench-ulb.yaml", {"dataset": SAMPLE, "cv": {"folds": 2}})
+    result = run_bench(spec)
+
+    names = [row["name"] for row in result["ranking"]]
+    assert sorted(names) == sorted(c.name for c in spec.candidates)

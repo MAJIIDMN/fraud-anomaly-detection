@@ -1,0 +1,35 @@
+name: bench-ulb
+description: >-
+  Every supervised and unsupervised candidate on three forward-moving test windows of ULB
+  (each 10% of rows, the 10% before each window calibrates, everything earlier trains).
+base: ulb-logreg.yaml
+cv: {impl: rolling_origin, folds: 3, test: 0.1, calibration: 0.1}
+rank_by: pr_auc
+candidates:
+  - name: logreg
+    override: {explain: {impl: none}}
+  - name: hgb
+    override:
+      model: {impl: hgb, max_iter: 200, learning_rate: 0.05, min_samples_leaf: 40}
+      explain: {impl: none}
+  - name: hgb-undersample
+    override:
+      imbalance: {impl: undersample, ratio: 10, seed: 0}
+      model: {impl: hgb, max_iter: 200, learning_rate: 0.05, min_samples_leaf: 40}
+      explain: {impl: none}
+  - name: hgb-smote
+    override:
+      imbalance: {impl: none}
+      model: {impl: smote, base: hgb, base_params: {max_iter: 200, learning_rate: 0.05, min_samples_leaf: 40}, sampling_strategy: 0.1}
+      explain: {impl: none}
+  - name: isolation-forest
+    override:
+      imbalance: {impl: none}
+      model: {impl: isolation_forest, n_estimators: 200}
+      explain: {impl: none}
+  - name: autoencoder
+    override:
+      imbalance: {impl: none}
+      model: {impl: autoencoder, hidden: [16, 4, 16], max_iter: 30, max_rows: 50000}
+      explain: {impl: none}
+output_dir: runs/bench

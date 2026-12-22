@@ -20,6 +20,8 @@ def small(path: Path):
 @pytest.mark.parametrize("path", PIPELINES, ids=lambda p: p.stem)
 def test_every_pipeline_config_runs_end_to_end_on_a_small_dataset(path):
     config = small(path)
+    if config.model.impl in {"lightgbm", "xgboost", "catboost"}:
+        pytest.importorskip(config.model.impl)
     assert "fraud_detection.stages" in config.plugins
 
     metrics = run(config).metrics

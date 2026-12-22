@@ -1,0 +1,7 @@
+extends: ulb-logreg.yaml
+name: ulb-lightgbm
+description: >-
+  As ulb-hgb with LightGBM. Needs the lightgbm extra (uv sync --extra lightgbm), which is not
+  installed on the 836 MiB build machine, so this config has no reported result yet.
+model: {impl: lightgbm, n_estimators: 300, learning_rate: 0.05, options: {min_child_samples: 40}}
+explain: {impl: shapley, top_rows: 10, permutations: 50, background: 200}

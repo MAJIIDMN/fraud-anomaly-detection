@@ -1,0 +1,27 @@
+name: synth-hgb
+description: >-
+  tabkit's seeded synthetic card transactions (card ids, 1.5% fraud, six months). Gradient
+  boosting on the raw columns only, without per-card velocity features.
+seed: 0
+plugins: [fraud_detection.stages]
+dataset: {impl: synthetic, n_rows: 20000, seed: 0}
+schema:
+  target: is_fraud
+  time: timestamp
+  entity: card_id
+  id: transaction_id
+  numeric: [amount]
+  categorical: [merchant_category, channel]
+features: {impl: none}
+split: {impl: temporal_holdout, calibration: 0.15, test: 0.25}
+imbalance: {impl: class_weight}
+model: {impl: hgb, max_iter: 200, learning_rate: 0.05, min_samples_leaf: 40}
+calibration: {impl: isotonic}
+threshold: {impl: cost}
+explain: {impl: permutation, n_repeats: 3}
+metrics: [pr_auc, roc_auc, {impl: recall_at_fpr, fpr: 0.01}, brier, log_loss, ece]
+evaluation:
+  costs: {fn: 100, fp: 5, tp: 5}
+  capacity: {n: 5, period: 1D}
+  stability_period: MS
+output_dir: runs

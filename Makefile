@@ -3,7 +3,7 @@ unexport PYTHONPATH
 # --no-sync: keep what `make setup` installed.
 RUN := uv run --no-sync
 
-.PHONY: setup hooks test lint format synth-eval clean
+.PHONY: setup hooks test lint format data synth-eval clean
 
 setup:            ## project + tabkit (parquet, plots) + dev tools
 	uv sync
@@ -21,6 +21,11 @@ lint:
 format:
 	$(RUN) ruff check --fix src tests scripts
 	$(RUN) ruff format src tests scripts
+
+data: data/raw/creditcard.parquet  ## download ULB credit card fraud (OpenML 1597, 73 MB)
+
+data/raw/creditcard.parquet:
+	$(RUN) python scripts/download_data.py
 
 synth-eval:       ## HGB without vs with per-card velocity features on tabkit's synthetic transactions
 	$(RUN) tabkit eval -c configs/synth-hgb.yaml --out-dir runs/synth
